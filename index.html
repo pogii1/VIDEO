@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Intro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+    font-family:Arial,sans-serif;
+}
+
+#videoContainer,
+#messageContainer{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+}
+
+#introVideo{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+#messageContainer{
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:#fff;
+    color:#000;
+    font-size:2rem;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div id="videoContainer">
+    <video
+        id="introVideo"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+    >
+        <source src="./HAHAHAA.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div id="messageContainer">
+    <p>Thanks for visit hehe 😄</p>
+</div>
+
+<script>
+const video = document.getElementById("introVideo");
+const videoContainer = document.getElementById("videoContainer");
+const messageContainer = document.getElementById("messageContainer");
+
+video.addEventListener("ended", () => {
+    videoContainer.style.display = "none";
+    messageContainer.style.display = "flex";
+
+    // Optional redirect:
+    // window.location.href = "home.html";
+});
+
+video.addEventListener("error", () => {
+    alert("Cannot load HAHAHAA.mp4");
+});
+</script>
+
+</body>
+</html>
